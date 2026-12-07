@@ -1,4 +1,4 @@
-# Locaion of the web pages
+# Location of the web pages
 
 https://kthpanor.github.io/echem/
 
