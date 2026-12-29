@@ -21,7 +21,7 @@ There are no tests and no linter. Pushing to `master` triggers `.github/workflow
 - `img/<topic>/` holds static figures. Notebooks reference them with relative paths such as `../../img/misc/foo.svg`.
 - `data/<topic>/` holds input and precomputed result files used by notebooks. Note that `.gitignore` excludes `*.h5`, `*.xyz`, `*.pdb`, `*.log`, `*.top`, `*.gro`, `*.itp` and `*.pot`, so new data files of those types must be force-added.
 - `docs/references.bib` is the single BibTeX file for the book.
-- `standards.md` is the style guide. Its key points are summarized below.
+- `README.md` contains the style directives (cell tags, images, links, citations). Further conventions are listed below.
 
 ## Authoring conventions
 
@@ -30,6 +30,7 @@ There are no tests and no linter. Pushing to `master` triggers `.github/workflow
 - Molecule visualizations normally go in a `remove-input` cell using py3Dmol at 400x300, with `viewer.setViewStyle({"style": "outline", "width": 0.05})` and `viewer.setStyle({"stick":{},"sphere": {"scale":0.25}})`.
 - Import aliases: `veloxchem as vlx`, `numpy as np`, `matplotlib.pyplot as plt`, `multipsi as mtp`, `py3Dmol as p3d`, `adcc`, `gator`.
 - Variable names: `molecule = vlx.Molecule.read_xyz_string(...)`, `basis = vlx.MolecularBasis.read(...)`, `scf_results = scf_drv.compute(...)`.
+- In new or edited code, write matrix products and tensor contractions with `np.einsum` rather than `@`, with index labels that match the equations. Use `optimize=True` for three or more operands. Do not convert existing `@` code that is otherwise untouched.
 - MyST syntax: put a link target `(sec:name)=` above a heading and link to it with `[text](#sec:name)`. Cite with ``{cite}`Key1, Key2` ``. Images and figures use `:::{image}` or `:::{figure}` with `:width:` and `:align:`.
 - BibTeX entries must include a `url` (DOI link) and match the format of the existing entries.
 - Wording: "nonzero", "ionization energy" (not "potential"), "wave function" (two words). Use upright text in math, as in `$E_{\mathrm{HF}}$`. Avoid commas and colons before equations. Introduce new terms in **bold** or *italics*. Prefer explaining a figure in the surrounding text over giving it a caption. Save figures as 300 dpi PNG or as SVG, and make matplotlib plots 6x4 by default.
