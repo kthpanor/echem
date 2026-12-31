@@ -16,7 +16,7 @@ There are no tests and no linter. Pushing to `master` triggers `.github/workflow
 
 ## Structure
 
-- `myst.yml` defines the table of contents and site config. A new page shows up only once you add it to the `toc` here. The book has these parts: `docs/elec_struct` (ground states), `docs/mol_struct` (structure and dynamics), `docs/spec_prop` (spectroscopy and properties), `docs/env` (environment models), `docs/visualize`, and `docs/tutorials`.
+- `myst.yml` defines the table of contents and site config. A new page shows up only once you add it to the `toc` here. The book has these parts: `docs/elec_struct` (ground states), `docs/mol_struct` (structure and dynamics), `docs/spec_prop` (spectroscopy and properties), `docs/env` (environment models), and `docs/tutorials`.
 - Chapters follow a parent/child pattern. A parent notebook (for example `wft.ipynb` or `xray.ipynb`) is an overview page, and its children are the sections.
 - `img/<topic>/` holds static figures. Notebooks reference them with relative paths such as `../../img/misc/foo.svg`.
 - `data/<topic>/` holds input and precomputed result files used by notebooks. Note that `.gitignore` excludes `*.h5`, `*.xyz`, `*.pdb`, `*.log`, `*.top`, `*.gro`, `*.itp` and `*.pot`, so new data files of those types must be force-added.
