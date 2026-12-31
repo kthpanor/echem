@@ -25,6 +25,8 @@ There are no tests and no linter. Pushing to `master` triggers `.github/workflow
 
 ## Authoring conventions
 
+New book-wide conventions agreed during editing go into this section as terse lines, committed with the work that prompted them, so they reach all authors and machines.
+
 - Cell tags control rendering: `remove-input`, `remove-output`, `remove-cell`, `hide-cell`/`hide-input`/`hide-output`, `skip-execution`, `raises-exception`.
 - Expensive calculations appear as static text or as a `skip-execution` cell, with precomputed results loaded from `data/`. A smaller hidden check (`remove-cell`) can verify that the code works.
 - Molecule visualizations normally go in a `remove-input` cell using py3Dmol at 400x300, with `viewer.setViewStyle({"style": "outline", "width": 0.05})` and `viewer.setStyle({"stick":{},"sphere": {"scale":0.25}})`.
@@ -33,4 +35,34 @@ There are no tests and no linter. Pushing to `master` triggers `.github/workflow
 - In new or edited code, write matrix products and tensor contractions with `np.einsum` rather than `@`, with index labels that match the equations. Use `optimize=True` for three or more operands. Do not convert existing `@` code that is otherwise untouched.
 - MyST syntax: put a link target `(sec:name)=` above a heading and link to it with `[text](#sec:name)`. Cite with ``{cite}`Key1, Key2` ``. Images and figures use `:::{image}` or `:::{figure}` with `:width:` and `:align:`.
 - BibTeX entries must include a `url` (DOI link) and match the format of the existing entries.
-- Wording: "nonzero", "ionization energy" (not "potential"), "wave function" (two words). Use upright text in math, as in `$E_{\mathrm{HF}}$`. Avoid commas and colons before equations. Introduce new terms in **bold** or *italics*. Prefer explaining a figure in the surrounding text over giving it a caption. Save figures as 300 dpi PNG or as SVG, and make matplotlib plots 6x4 by default.
+
+### Scope
+- eChem is a theory textbook: code illustrates theory and methods. Program how-tos (plotting, viewers, driver options) belong in the VeloxChem documentation at https://veloxchem.org and should be linked, not duplicated.
+
+### Notation
+- $N$ electrons, $M$ atoms (indexed $A$, with masses $M_A$ and positions $\mathbf{R}_A$; keep $M$ even next to $M_A$), $K$ spin orbitals. See `docs/units_notation.ipynb`.
+- $\phi$ for MOs, $\chi$ for AOs, $\psi$ for spin orbitals. AO indices are $\alpha, \beta, \gamma, \delta$ in equations and `a, b, c, d` in einsum strings (virtual MOs $a, b$ then become `v, w` in einsum strings). Avoid AO $\delta$ next to Kronecker deltas.
+- Orbital energies $\varepsilon_p$ (`\varepsilon`). Two-electron integrals $\langle pq|rs\rangle$ (physicist's) and $(pq|rs)$ (chemist's).
+- $n(\mathbf{r})$ is the particle density and $\rho(\mathbf{r})$ the charge density. Volume elements are $\mathrm{d}^3\mathbf{r}$; $\mathrm{d}\mathbf{r}$ is a line segment.
+- A superscript $x$ is a geometric derivative at fixed MO coefficients or density ($h^x_{\alpha\beta}$, $S^x_{pq}$); total derivatives are $\mathrm{d}/\mathrm{d}x$.
+
+### Equations
+- Keep physical constants ($e$, $4\pi\varepsilon_0$, ...) in equations so dimensions check out; code works in atomic units.
+- Separate summation indices with commas (`\sum_{i,j}`, `\sum_{p,q,r,s}`), but not compound indices (`t_{ijab}`, `A_{ia,jb}`).
+- Number all equations by putting a label `(eq:name)=` above the display math, and link with descriptive text. Numbers do not render on pages marked `hidden: true` in `myst.yml`; this is accepted.
+
+### Wording
+- "nonzero", "ionization energy" (not "potential"), "wave function" (two words), American spelling. Use upright text in math, as in `$E_{\mathrm{HF}}$`. Avoid commas and colons before equations. Introduce new terms in **bold** or *italics*.
+- Unit names are lowercase (bohr, hartree, ångström, debye); symbols keep their case ($a_0$, $E_\mathrm{h}$, Å, D). Hartree–Fock and Debye–Hückel keep the capital.
+
+### Code
+- Configure VeloxChem drivers through attributes (`scf_drv.xcfun = "b3lyp"`), not `update_settings`. Response solvers do not inherit `xcfun` from the SCF; set it on each solver.
+- Use the results dicts returned by `compute` (`scf_results["C_alpha"]`) rather than driver internals.
+- Never use `ostream=None` or `ostream.mute()`; tag cells that print VeloxChem output `remove-output` instead. Pure import cells get `remove-input` and `remove-output`, and import only modules that are used.
+
+### Figures
+- Prefer explaining a figure in the surrounding text over giving it a caption. Save figures as 300 dpi PNG or as SVG, and make matplotlib plots 6x4 by default.
+- SVG figures must be readable in dark mode: give them a white background `rect` (with `rx="6"`).
+- Curves through computed points (scans, profiles) are cubic splines with small markers (markersize about 3) at the data points.
+- For several molecules side by side, use independent `p3d.view(width=180, height=180)` viewers in a flex-wrap `div` rather than a wide `viewergrid`, which overflows the text column on tablets (see `docs/mol_struct/vibrations.ipynb`).
+- Chapter landing pages use a card grid (`::::{grid} 1 1 2 2` with one `:::{card}` per page, `:link:` to the notebook file, and a one-sentence description), grouped in `myst.yml` order.
