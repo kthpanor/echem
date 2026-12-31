@@ -42,6 +42,7 @@ New book-wide conventions agreed during editing go into this section as terse li
 ### Notation
 - $N$ electrons, $M$ atoms (indexed $A$, with masses $M_A$ and positions $\mathbf{R}_A$; keep $M$ even next to $M_A$), $K$ spin orbitals. See `docs/units_notation.ipynb`.
 - $\phi$ for MOs, $\chi$ for AOs, $\psi$ for spin orbitals. AO indices are $\alpha, \beta, \gamma, \delta$ in equations and `a, b, c, d` in einsum strings (virtual MOs $a, b$ then become `v, w` in einsum strings). Avoid AO $\delta$ next to Kronecker deltas.
+- Wave functions and spin orbitals are spinors: write $\Psi^\dagger$ and $\psi^\dagger$ (the dagger implies the spin summation), not $\Psi^*$. Complex conjugation $^*$ is for spatial functions ($\phi$, $\chi$) and coefficients.
 - Density matrices carry a superscript for the basis where it matters ($\mathbf{D}^\mathrm{SO}$, $\mathbf{D}^\mathrm{MO}$, $\mathbf{D}^\mathrm{AO}$); without a superscript, the AO density matrix is meant.
 - Orbital energies $\varepsilon_p$ (`\varepsilon`). Two-electron integrals $\langle pq|rs\rangle$ (physicist's) and $(pq|rs)$ (chemist's).
 - $n(\mathbf{r})$ is the particle density and $\rho(\mathbf{r})$ the charge density. Volume elements are $\mathrm{d}^3\mathbf{r}$; $\mathrm{d}\mathbf{r}$ is a line segment.
