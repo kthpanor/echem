@@ -52,6 +52,7 @@ New book-wide conventions agreed during editing go into this section as terse li
 ### Equations
 - Keep physical constants ($e$, $4\pi\varepsilon_0$, ...) in equations so dimensions check out; code works in atomic units.
 - Separate summation indices with commas (`\sum_{i,j}`, `\sum_{p,q,r,s}`), but not compound indices (`t_{ijab}`, `A_{ia,jb}`).
+- Write multi-line equations as `$$ \begin{aligned} ... \end{aligned} $$`, not as a bare `align` environment, which renders with a horizontal scrollbar.
 - Number all equations by putting a label `(eq:name)=` above the display math, and link with descriptive text. Numbers do not render on pages marked `hidden: true` in `myst.yml`; this is accepted.
 
 ### Wording
