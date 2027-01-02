@@ -17,8 +17,9 @@ There are no tests and no linter. Pushing to `master` triggers `.github/workflow
 ## Structure
 
 - `myst.yml` defines the table of contents and site config. A new page shows up only once you add it to the `toc` here. The book has these parts: `docs/elec_struct` (ground states), `docs/mol_struct` (structure and dynamics), `docs/spec_prop` (spectroscopy and properties), `docs/env` (environment models), and `docs/tutorials`.
-- Chapters follow a parent/child pattern. A parent notebook (for example `wft.ipynb` or `xray.ipynb`) is an overview page, and its children are the sections.
-- `img/<topic>/` holds static figures. Notebooks reference them with relative paths such as `../../img/misc/foo.svg`.
+- Chapters follow a parent/child pattern. A parent notebook (for example `wave_function_theory.ipynb` or `xray.ipynb`) is an overview page, and its children are the sections.
+- Page URLs come from the file name alone (the folder is dropped and `_` becomes `-`), so file names must be unique across the whole book. Use brief, descriptive lowercase names with underscores that reflect the page content.
+- `img/` holds static figures in a flat folder (no subdirectories). Notebooks reference them with relative paths such as `../../img/foo.svg`.
 - `data/<topic>/` holds input and precomputed result files used by notebooks. Note that `.gitignore` excludes `*.h5`, `*.xyz`, `*.pdb`, `*.log`, `*.top`, `*.gro`, `*.itp` and `*.pot`, so new data files of those types must be force-added.
 - `docs/references.bib` is the single BibTeX file for the book.
 - `README.md` contains the style directives (cell tags, images, links, citations). Further conventions are listed below.
