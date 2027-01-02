@@ -20,7 +20,7 @@ There are no tests and no linter. Pushing to `master` triggers `.github/workflow
 - Chapters follow a parent/child pattern. A parent notebook (for example `wave_function_theory.ipynb` or `xray.ipynb`) is an overview page, and its children are the sections.
 - Page URLs come from the file name alone (the folder is dropped and `_` becomes `-`), so file names must be unique across the whole book. Use brief, descriptive lowercase names with underscores that reflect the page content.
 - `img/` holds static figures in a flat folder (no subdirectories). Notebooks reference them with relative paths such as `../../img/foo.svg`.
-- `data/<topic>/` holds input and precomputed result files used by notebooks. Note that `.gitignore` excludes `*.h5`, `*.xyz`, `*.pdb`, `*.log`, `*.top`, `*.gro`, `*.itp` and `*.pot`, so new data files of those types must be force-added.
+- `data/<page>/` holds input and precomputed result files, in a folder named after the notebook that uses them (for example `data/born_oppenheimer/`). Note that `.gitignore` excludes `*.h5`, `*.xyz`, `*.pdb`, `*.log`, `*.top`, `*.gro`, `*.itp` and `*.pot`, so new data files of those types must be force-added.
 - `docs/references.bib` is the single BibTeX file for the book.
 - `README.md` contains the style directives (cell tags, images, links, citations). Further conventions are listed below.
 
@@ -62,6 +62,7 @@ New book-wide conventions agreed during editing go into this section as terse li
 - Configure VeloxChem drivers through attributes (`scf_drv.xcfun = "b3lyp"`), not `update_settings`. Response solvers do not inherit `xcfun` from the SCF; set it on each solver.
 - Use the results dicts returned by `compute` (`scf_results["C_alpha"]`) rather than driver internals.
 - Never use `ostream=None` or `ostream.mute()`; tag cells that print VeloxChem output `remove-output` instead. Pure import cells get `remove-input` and `remove-output`, and import only modules that are used.
+- Do not use cube files, neither stored in `data/` nor written by notebooks.
 
 ### Figures
 - Prefer explaining a figure in the surrounding text over giving it a caption. Save figures as 300 dpi PNG or as SVG, and make matplotlib plots 6x4 by default.
