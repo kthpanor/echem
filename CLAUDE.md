@@ -45,7 +45,7 @@ New book-wide conventions agreed during editing go into this section as terse li
 - $\phi$ for MOs, $\chi$ for AOs, $\psi$ for spin orbitals. AO indices are $\alpha, \beta, \gamma, \delta$ in equations and `a, b, c, d` in einsum strings (virtual MOs $a, b$ then become `v, w` in einsum strings). Avoid AO $\delta$ next to Kronecker deltas.
 - Wave functions and spin orbitals are spinors: write $\Psi^\dagger$ and $\psi^\dagger$ (the dagger implies the spin summation), not $\Psi^*$. Complex conjugation $^*$ is for spatial functions ($\phi$, $\chi$) and coefficients.
 - Density matrices carry a superscript for the basis where it matters ($\mathbf{D}^\mathrm{SO}$, $\mathbf{D}^\mathrm{MO}$, $\mathbf{D}^\mathrm{AO}$); without a superscript, the AO density matrix is meant.
-- Orbital energies $\varepsilon_p$ (`\varepsilon`). Two-electron integrals $\langle pq|rs\rangle$ (physicist's) and $(pq|rs)$ (chemist's).
+- Orbital energies $\varepsilon_p$ (`\varepsilon`). Two-electron integrals $\langle pq|rs\rangle$ (physicist's) and $(pq|rs)$ (chemist's). Indexed two-electron integrals ($g_{pqrs}$, $\omega_{pqrs}$) are in chemist's notation; physicist's notation appears only in bracket form, $\langle pq|rs\rangle$ and $\langle pq||rs\rangle$.
 - $n(\mathbf{r})$ is the particle density and $\rho(\mathbf{r})$ the charge density. Volume elements are $\mathrm{d}^3\mathbf{r}$; $\mathrm{d}\mathbf{r}$ is a line segment.
 - A superscript $x$ is a geometric derivative at fixed MO coefficients or density ($h^x_{\alpha\beta}$, $S^x_{pq}$); total derivatives are $\mathrm{d}/\mathrm{d}x$.
 
